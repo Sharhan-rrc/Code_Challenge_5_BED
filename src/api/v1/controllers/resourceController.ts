@@ -20,7 +20,6 @@ import {
   updateResource,
   deleteResource,
   getServerUptime,
-  Resource,
 } from "../services/resourceService";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 

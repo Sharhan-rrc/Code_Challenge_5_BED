@@ -5,6 +5,7 @@
  * The documentation is built from JSDoc comments in your route files.
  */
 
+// @ts-ignore
 import swaggerJsdoc from "swagger-jsdoc";
 
 /**
@@ -13,7 +14,7 @@ import swaggerJsdoc from "swagger-jsdoc";
  * This object tells Swagger how to build the API documentation.
  * It includes metadata about the API and where to find the documentation comments.
  */
-const swaggerOptions: swaggerJsdoc.Options = {
+const swaggerOptions = {
   definition: {
     // OpenAPI version
     openapi: "3.0.0",
@@ -56,7 +57,7 @@ const swaggerOptions: swaggerJsdoc.Options = {
   apis: [
     "./src/api/v1/routes/*.ts",  // Look in route files for @openapi comments
   ],
-};
+} as const;
 
 /**
  * Generate the Swagger specification
@@ -65,7 +66,7 @@ const swaggerOptions: swaggerJsdoc.Options = {
  * and serve it via the Swagger UI at /api-docs
  */
 export const generateSwaggerSpec = (): object => {
-  return swaggerJsdoc(swaggerOptions);
+  return swaggerJsdoc(swaggerOptions as any);
 };
 
 /**
